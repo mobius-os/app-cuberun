@@ -181,7 +181,7 @@ export default function CubeRunApp({ appId }) {
   // Keeping no mirrored boolean here is important because the shell can clear
   // its lease independently; a stale app-side `true` made the first re-entry
   // tap merely clear local state instead of entering again. In immersive mode
-  // the shell button sits above this one at the same top-left location.
+  // this button steps aside for the shell's exit at the same top-left location.
   useEffect(() => {
     return () => postImmersive(false)
   }, [postImmersive])
@@ -220,6 +220,9 @@ export default function CubeRunApp({ appId }) {
   // We forward that state through the source-bound bridge. The inner document
   // inherits our opaque origin, so direct contentDocument access is forbidden.
   const hiddenRef = useRef(false)
+  // While the shell holds the lease, its floating Möbius mark replaces this
+  // button at the same top-left spot; showing both put the mark on a black disc.
+  const [shellImmersive, setShellImmersive] = useState(false)
   const applyInnerVisibility = useCallback((hidden) => {
     hiddenRef.current = hidden
     postToFrame({ type: 'cuberun:visibility', visible: !hidden })
@@ -230,6 +233,13 @@ export default function CubeRunApp({ appId }) {
       // frame-visibility comes from the shell parent, not the inner game frame.
       if (event.source !== window.parent) return
       const data = event.data || {}
+      // The shell's applied verdict, echoed on every change (including its own
+      // exit button). Only the focus button's visibility follows it; entry
+      // stays a one-shot request above.
+      if (data.type === 'moebius:immersive-state') {
+        setShellImmersive(data.value === true)
+        return
+      }
       if (data.type === 'moebius:frame-visibility') {
         const hidden = data.visible === false
         applyInnerVisibility(hidden)
@@ -422,7 +432,7 @@ export default function CubeRunApp({ appId }) {
         />
       )}
 
-      {phase === 'ready' && (
+      {phase === 'ready' && !shellImmersive && (
         <button
           type="button"
           className="cr-focus"
