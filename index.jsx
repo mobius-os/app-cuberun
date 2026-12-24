@@ -122,15 +122,16 @@ const CSS = `
 .cr-retry {
   margin-top: 18px; min-height: 44px; padding: 0 22px;
   border: 0; border-radius: 8px; cursor: pointer;
-  background: var(--accent); color: var(--accent-fg);
-  font-family: var(--font); font-size: 14px; font-weight: 600;
+  background: var(--btn-fill, var(--surface-2)); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--btn-edge, color-mix(in srgb, var(--text) 12%, transparent));
+  font-family: var(--font); font-size: 14px; font-weight: 700;
 }
 .cr-retry:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .cr-retry:hover { background: var(--accent-hover); }
+  .cr-retry:hover { background: var(--btn-fill-hover, color-mix(in srgb, var(--surface-2) 88%, var(--text))); }
 }
 /* /mobius-ui */
 /* mobius-ui:ReducedMotion v1 — keep in sync; library candidate. Diverge below the marker only. */
