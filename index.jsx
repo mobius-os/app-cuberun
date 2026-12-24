@@ -120,12 +120,16 @@ const CSS = `
   font-size: 13px; line-height: 1.55; color: var(--muted);
 }
 .cr-retry {
-  margin-top: 18px; min-height: 44px; padding: 0 22px;
-  border: 0; border-radius: 8px; cursor: pointer;
+  position: relative; margin-top: 18px;
+  min-width: var(--card-action-min-width, 104px); min-height: var(--card-action-height, 36px);
+  padding: 0 var(--card-action-pad, 16px); cursor: pointer;
+  border: 1px solid var(--btn-edge, color-mix(in srgb, var(--text) 12%, transparent));
+  border-radius: var(--card-action-radius, 9px);
   background: var(--btn-fill, var(--surface-2)); color: var(--text);
-  box-shadow: inset 0 0 0 1px var(--btn-edge, color-mix(in srgb, var(--text) 12%, transparent));
-  font-family: var(--font); font-size: 14px; font-weight: 700;
+  font: 600 var(--card-action-font, 14px)/1.2 var(--font);
 }
+/* Drawn 36px tall, with a 44px touch area. */
+@media (any-pointer: coarse) { .cr-retry::after { content: ''; position: absolute; inset: -5px 0; } }
 .cr-retry:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
