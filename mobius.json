@@ -45,5 +45,26 @@
       "@openai/apps-sdk-ui/components/Icon"
     ],
     "esm_deps": []
+  },
+  "store": {
+    "category": "action",
+    "tagline": "Chase a high score in a neon 3D world.",
+    "description": "Neon 3D runner game packaged for Mobius as a durable static app.",
+    "keywords": [
+      "game",
+      "runner",
+      "cube",
+      "3d",
+      "arcade",
+      "games",
+      "play"
+    ],
+    "screenshots": [
+      {
+        "src": "static/store/cuberun-screen.webp",
+        "alt": "Standalone CubeRun app screen",
+        "label": "Launch straight into an immersive neon run."
+      }
+    ]
   }
 }
